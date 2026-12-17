@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Kaiming Zhao | Homepage</title>
-  <meta name="description" content="Kaiming Zhao is an undergraduate at Beihang University interested in diffusion models, language model optimization, AI agents, and interactive systems.">
+  <meta name="description" content="Kaiming Zhao is an undergraduate at Beihang University working on efficient language models, formally verifiable reasoning, optimization, and AI agents.">
   <style>
     :root { --ink: #30343b; --muted: #68717d; --accent: #2464a0; --line: #e7ebef; --soft: #edf3f8; }
     * { box-sizing: border-box; }
@@ -26,6 +26,7 @@
     .page-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 72px; padding-top: 52px; padding-bottom: 40px; }
     .profile { position: sticky; top: 122px; align-self: start; }
     .monogram { width: 112px; height: 112px; margin-bottom: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: #3c6489; font-family: Georgia, serif; font-size: 36px; letter-spacing: -2px; }
+    img.monogram { object-fit: cover; object-position: center; }
     h1 { margin: 0 0 3px; font-size: 29px; font-weight: 650; line-height: 1.3; letter-spacing: -0.7px; }
     .username { margin: 0 0 23px; font-size: 15px; color: var(--muted); }
     .affiliation { margin: 0; font-size: 15px; line-height: 1.7; }
@@ -44,6 +45,9 @@
     .year { color: var(--muted); font-size: 15px; padding-top: 2px; }
     .publication h3 { max-width: 960px; }
     .publication-meta { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .publication-authors { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .publication-authors strong { color: var(--ink); }
+    .accepted { color: #267346; font-weight: 600; }
     .project-list { margin: 0; padding: 0; list-style: none; }
     .project { padding: 0 0 23px; margin: 0 0 23px; border-bottom: 1px solid var(--line); }
     .project:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
@@ -129,36 +133,45 @@
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About Me</h2>
         <p>I am an undergraduate student in the School of Computer Science and Engineering at <a href="https://ev.buaa.edu.cn/">Beihang University</a>, studying Virtual Reality Technology.</p>
-        <p>My interests lie in <strong>diffusion models</strong>, <strong>language model optimization</strong>, and <strong>AI agents</strong>. My current work explores how signal-to-noise ratio can guide adaptive timestep selection for diffusion sampling, alongside controlled experiments on the components of Adam in language model training.</p>
+        <p>My interests lie in <strong>efficient language models</strong>, <strong>formally verifiable reasoning</strong>, and <strong>optimization</strong>. My recent work includes implementing hybrid recurrent-attention architectures, studying optimizer scaling in language model training, and exploring reinforcement learning with formal verification. I also investigate adaptive sampling for diffusion models and build AI agents for practical tasks.</p>
         <p>I also enjoy building systems that connect algorithms with practical applications, from visual detection and tracking to interactive virtual experiments. Please feel free to <a href="mailto:kaimingzhao0948@gmail.com">email me</a> to discuss research or projects.</p>
       </section>
       <section id="publications" aria-labelledby="publications-title">
         <h2 id="publications-title">Publications</h2>
         <article class="publication">
-          <div class="year">2026</div>
+          <div class="year">2027</div>
           <div>
             <h3><a href="https://openreview.net/forum?id=6QvHi2NZry">Learning to Prove, Not Just to Answer: Reinforcement Learning from Formal Verification for Natural-Language Logical Reasoning</a></h3>
-            <p class="publication-meta">Submitted to ICLR 2027 &middot; <a href="https://openreview.net/forum?id=6QvHi2NZry">OpenReview</a></p>
+            <p class="publication-authors">Qili Zhang, Qianren Mao, Hanze Cai, <strong>Kaiming Zhao</strong>, Yuening He, Xihan Lei, Yashuo Luo, Hanwen Hao, Yutong Gu, Likang Xiao, Zhijun Chen, Weifeng Jiang, Haoyi Zhou, Jianxin Li</p>
+            <p class="publication-meta"><span class="accepted">Accepted at ICLR 2027</span> &middot; <a href="https://openreview.net/forum?id=6QvHi2NZry">OpenReview</a> &middot; <a href="https://github.com/Unsone/Verifiable-Formal-Reasoning">Code</a></p>
           </div>
         </article>
       </section>
       <section id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
+        <h2 id="projects-title">Selected Projects</h2>
         <ul class="project-list">
+          <li class="project">
+            <article>
+              <h3><a href="https://github.com/Unsone/KDA-Hybrid-LM">KDA-Hybrid-LM</a></h3>
+              <div class="project-meta">Efficient language models &middot; Hybrid architectures &middot; In progress</div>
+              <p>A from-scratch implementation of recurrent matrix-memory mixers inspired by DeltaNet, Gated DeltaNet, and KDA, combined with configurable full-attention layers in a small language model. The project includes component checks and a minimal TinyStories training pipeline, and is designed to study memory capacity and the tradeoffs between recurrent state, retrieval, and language modeling quality.</p>
+              <div class="project-links"><a href="https://github.com/Unsone/KDA-Hybrid-LM">Code</a><a href="https://github.com/Unsone/KDA-Hybrid-LM/blob/main/docs/architecture.md">Architecture</a></div>
+            </article>
+          </li>
+          <li class="project">
+            <article>
+              <h3><a href="https://github.com/Unsone/AdamS_Lab">AdamS Lab: Optimizer Scaling in Language Models</a></h3>
+              <div class="project-meta">Optimization &middot; Reproduction and experimental extensions</div>
+              <p>An experimental framework comparing Adam, fixed-scale Adam-S, and a dynamic-scale extension in GPT-2 small training on WikiText-103. It supports staged learning-rate searches, validation-based model selection, and diagnostics of parameter, gradient, and update norms. A companion study isolates momentum and adaptive preconditioning through controlled optimizer ablations.</p>
+              <div class="project-links"><a href="https://github.com/Unsone/AdamS_Lab">AdamS Lab</a><a href="https://github.com/Unsone/Some-Experiments-For-Adam">Component ablations</a></div>
+            </article>
+          </li>
           <li class="project">
             <article>
               <h3><a href="https://github.com/Unsone/SNR-Guided-Adaptive-Denoising">SNR-Guided Adaptive Denoising</a></h3>
               <div class="project-meta">Diffusion models &middot; Ongoing research</div>
               <p>Investigating how an image's estimated signal-to-noise ratio can determine the starting timestep for DDIM sampling. The project compares classical blind estimators with a learned regressor, studies their failure modes at high noise levels, and evaluates the tradeoff between denoising steps and reconstruction quality on CIFAR-10.</p>
               <div class="project-links"><a href="https://github.com/Unsone/SNR-Guided-Adaptive-Denoising">Code &amp; experiments</a></div>
-            </article>
-          </li>
-          <li class="project">
-            <article>
-              <h3><a href="https://github.com/Unsone/Some-Experiments-For-Adam">Understanding Adam in Language Model Training</a></h3>
-              <div class="project-meta">Optimization &middot; Controlled experiments</div>
-              <p>A controlled study of momentum and adaptive preconditioning in a decoder-only Transformer trained on WikiText-103. A shared optimizer framework compares SGD, momentum, RMS, and Adam while holding the training setup consistent, with analysis of learning curves, token-frequency effects, and parameter-level update statistics.</p>
-              <div class="project-links"><a href="https://github.com/Unsone/Some-Experiments-For-Adam">Code &amp; experiments</a></div>
             </article>
           </li>
           <li class="project">
@@ -171,6 +184,14 @@
           </li>
           <li class="project">
             <article>
+              <h3><a href="https://github.com/Unsone/shiri-calendar">Shiri: AI-Assisted Personal Calendar</a></h3>
+              <div class="project-meta">AI applications &middot; Web development &middot; Deployed project</div>
+              <p>A personal calendar with a conversational assistant that turns scheduling requests into proposals for review before applying changes. Built with a JavaScript frontend and Cloudflare Workers/D1, it supports recurring events, offline editing, cross-device synchronization, and explicit conflict resolution.</p>
+              <div class="project-links"><a href="https://github.com/Unsone/shiri-calendar">Code</a></div>
+            </article>
+          </li>
+          <li class="project">
+            <article>
               <h3>Laser Mosquito Control: Visual Detection &amp; Tracking</h3>
               <div class="project-meta">Computer vision &middot; Embedded inference</div>
               <p>A visual perception system for an intelligent laser mosquito-control device. I was responsible for mosquito detection and trajectory tracking, including training the detection model and optimizing inference speed on the embedded platform.</p>
@@ -179,17 +200,9 @@
           <li class="project">
             <article>
               <h3><a href="https://github.com/Unsone/MRLab_E06_24371102">MRLab: Interactive Virtual Chemistry Lab</a></h3>
-              <div class="project-meta">Unity &middot; Educational simulation &middot; PC prototype</div>
-              <p>An interactive Unity simulation of the elephant toothpaste experiment. The current PC prototype supports reagent selection, mixing in different orders, pouring animations, and foam visualization. Experiment rules are separated from input handling so the simulation can be extended to MR and CAVE interfaces.</p>
-              <div class="project-links"><a href="https://github.com/Unsone/MRLab_E06_24371102">Code</a><a href="https://github.com/Unsone/MRLab_E06_24371102/blob/main/PCDemoGuide.md">Demo guide</a></div>
-            </article>
-          </li>
-          <li class="project">
-            <article>
-              <h3><a href="https://github.com/Unsone/Transformer-Translation">Transformer for English-to-Chinese Translation</a></h3>
-              <div class="project-meta">Natural language processing &middot; Learning project</div>
-              <p>An implementation of the original Transformer encoder-decoder architecture in PyTorch for English-to-Chinese translation. The project covers parallel-corpus preprocessing, model training, and inference, with an experimental notebook and GPU deployment documentation.</p>
-              <div class="project-links"><a href="https://github.com/Unsone/Transformer-Translation">Code</a></div>
+              <div class="project-meta">Unity &middot; Educational simulation &middot; VR development</div>
+              <p>An interactive simulation of the elephant toothpaste experiment, with a Windows version supporting free-view navigation, beaker handling, pouring, and reaction visualization. The workflow includes Hunyuan3D-generated labware refined in Blender, with Quest 3S hand-tracking interactions under development.</p>
+              <div class="project-links"><a href="https://github.com/Unsone/MRLab_E06_24371102">Code</a><a href="https://github.com/Unsone/MRLab_E06_24371102/blob/main/Docs/README.md">Project guide</a></div>
             </article>
           </li>
         </ul>
@@ -202,7 +215,7 @@
           <p class="dates">Sep. 2024 &ndash; Jun. 2028 (expected)</p>
         </div>
       </section>
-      <footer>Last updated: October 2026</footer>
+      <footer>Last updated: December 2026</footer>
     </main>
   </div>
 </body>
